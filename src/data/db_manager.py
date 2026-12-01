@@ -55,8 +55,9 @@ class CompleteHabit(Habit):
             return valid, message
         if self.get_status() != "TO_BE_CONFIRMED":
             return False, "This habit's status does not allow for it to be completed"
+        results = self.__db_interface.update_habit(self.get_id(), status="COMPLETED")
         self.__db_interface.set_is_db_updated(True)
-        return self.__db_interface.update_habit(self.get_id(), status="COMPLETED")
+        return results
 
     def copy_habit(self):
         """Return an unsaved copy of this habit."""
@@ -147,7 +148,7 @@ class Habits:
 
     def get_habits(self,db_updated=False):
         """Return all stored habit tuples."""
-        return self.__db_interface.get_cached_data(db_updated)
+        return self.__db_interface.get_cached_data(True)
 
     def id_is_available(self, habit_id):
         """Return whether a habit ID exists."""

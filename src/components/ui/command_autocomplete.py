@@ -62,6 +62,7 @@ def display_urget_updates(location):
     habit_to_complete = habits.get_habit_by_status('TO_BE_CONFIRMED')
     locations_for_decos = ['Home']
     if len(habit_to_complete) >0:
+        habits.get_habits(True)
         message = f'Notifications   : ⚠ You have {len(habit_to_complete)} habits to complete, Please search for habits to complete to complete these'
         if location in locations_for_decos:
             print(Fore.WHITE+f'''----------------------------------------------------------------------------------------------------------
